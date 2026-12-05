@@ -2,74 +2,138 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <title>Hourly Tang Poem + Translation - ReTerminal E1002</title>
+  <title>Compact Hourly Tang Poem - 800x480</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
+    html, body {
       width: 800px;
       height: 480px;
+      overflow: hidden;
       background: #ffffff;
       color: #000000;
       font-family: "PingFang SC", "Noto Serif SC", "Microsoft YaHei", "SimSun", serif;
+    }
+    #wrap {
+      width: 800px;
+      height: 480px;
+      padding: 12px 18px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 28px 44px;
+      justify-content: flex-start;
+      align-items: flex-start;
+      text-align: left;
     }
-    #title {
-      font-size: 34px;
-      font-weight: 700;
-      letter-spacing: 2px;
+    #header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid #000000;
+      padding-bottom: 4px;
       margin-bottom: 6px;
     }
+    #title {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: 1px;
+    }
     #meta {
-      font-size: 20px;
-      color: #333333;
-      margin-bottom: 18px;
+      font-size: 16px;
+      color: #111111;
+      line-height: 1.15;
+      white-space: nowrap;
+      margin-left: 10px;
     }
     #poem {
-      font-size: 28px;
-      line-height: 1.55;
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.32;
+      letter-spacing: 1px;
       white-space: pre-line;
-      letter-spacing: 2px;
-      margin-bottom: 18px;
+      margin-bottom: 6px;
     }
     #translation {
-      font-size: 17px;
-      line-height: 1.48;
-      color: #222222;
+      font-size: 14.5px;
+      line-height: 1.26;
+      letter-spacing: 0.4px;
+      color: #000000;
       white-space: pre-line;
-      max-width: 710px;
-      border-top: 1px solid #cccccc;
-      padding-top: 14px;
+      width: 100%;
     }
   </style>
 </head>
 <body>
-  <div id="title"></div>
-  <div id="meta"></div>
-  <div id="poem"></div>
-  <div id="translation"></div>
+  <div id="wrap">
+    <div id="header">
+      <div id="title"></div>
+      <div id="meta"></div>
+    </div>
+    <div id="poem"></div>
+    <div id="translation"></div>
+  </div>
 
   <script>
     const poems = [{"title": "行宫", "author": "元稹", "dynasty": "唐代", "poem": "寥落古行宫，宫花寂寞红。\n白头宫女在，闲坐说玄宗。", "translation": "空旷冷落的古旧行宫，只有宫花寂寞地艳红。\n几个满头白发的宫女，闲坐无事谈论唐玄宗。"}, {"title": "登鹳雀楼", "author": "王之涣", "dynasty": "唐代", "poem": "白日依山尽，黄河入海流。\n欲穷千里目，更上一层楼。", "translation": "夕阳依傍着西山慢慢地沉没， 滔滔黄河朝着东海汹涌奔流。\n若想把千里的风光景物看够， 那就要登上更高的一层城楼。"}, {"title": "新嫁娘词", "author": "王建", "dynasty": "唐代", "poem": "三日入厨下，洗手作羹汤。\n未谙姑食性，先遣小姑尝。", "translation": "新婚三天来到厨房，洗手亲自来作羹汤。\n不知婆婆什么口味，做好先让小姑品尝。"}, {"title": "相思", "author": "王维", "dynasty": "唐代", "poem": "红豆生南国，春来发几枝。\n愿君多采撷，此物最相思。", "translation": "鲜红浑圆的红豆，生长在阳光明媚的南方，春暖花开的季节，不知又生出多少？\n希望思念的人儿多多采集，小小红豆引人相思。"}, {"title": "杂诗", "author": "王维", "dynasty": "唐代", "poem": "君自故乡来，应知故乡事。\n来日绮窗前，寒梅著花未？", "translation": "您是刚从我们家乡来的，一定了解家乡的人情世态。\n请问您来的时候我家雕画花纹的窗户前，那一株腊梅花开了没有？"}, {"title": "鹿柴", "author": "王维", "dynasty": "唐代", "poem": "空山不见人，但闻人语响。\n返景入深林，复照青苔上。", "translation": "空寂的山中不见一个人，只听到一阵人语声。\n太阳的一抹余晖返人深林，又照到林中的青苔上。"}, {"title": "竹里馆", "author": "王维", "dynasty": "唐代", "poem": "独坐幽篁里，弹琴复长啸。\n深林人不知，明月来相照。", "translation": "独自闲坐幽静竹林，时而弹琴时而长啸。\n密林之中何人知晓我在这里？只有一轮明月静静与我相伴。"}, {"title": "山中送别", "author": "王维", "dynasty": "唐代", "poem": "山中相送罢，日暮掩柴扉。\n春草明年绿，王孙归不归？", "translation": "在深山中送走了好友，夕阳落下把柴门半掩。\n春草到明年催生新绿，朋友啊你能不能回还？"}, {"title": "问刘十九", "author": "白居易", "dynasty": "唐代", "poem": "绿蚁新醅酒，红泥小火炉。\n晚来天欲雪，能饮一杯无？", "translation": "新酿的米酒，色绿香浓；小小红泥炉，烧得殷红。\n天快黑了，大雪将要来。能否共饮一杯？朋友！\n我家新酿的米酒还未过滤，酒面上泛起一层绿泡，香气扑鼻。用红泥烧制成的烫酒用的小火炉也已准备好了。\n天色阴沉，看样子晚上即将要下雪，能否留下与我共饮一杯？"}, {"title": "哥舒歌", "author": "西鄙人", "dynasty": "唐代", "poem": "北斗七星高，哥舒夜带刀。\n至今窥牧马，不敢过临洮。", "translation": "黑夜里北斗七星挂得很高；哥舒翰夜带宝刀勇猛守边。\n至今吐蕃族的牧马只敢远望；他们再不敢南来越过临洮。"}, {"title": "怨情", "author": "李白", "dynasty": "唐代", "poem": "美人卷珠帘，深坐颦蛾眉。\n但见泪痕湿，不知心恨谁。", "translation": "美人卷起珠帘，深闺独坐还皱着蛾眉。\n只见玉颜上泪痕斑斑，不知她心里究竟恨的是谁。"}, {"title": "登乐游原", "author": "李商隐", "dynasty": "唐代", "poem": "向晚意不适，驱车登古原。\n夕阳无限好，只是近黄昏。", "translation": "傍晚时心情不快，驾着车登上古原。\n夕阳啊无限美好，只不过接近黄昏。"}, {"title": "听筝", "author": "李端", "dynasty": "唐代", "poem": "鸣筝金粟柱，素手玉房前。\n欲得周郎顾，时时误拂弦。", "translation": "金粟轴的古筝发出优美的声音，那素手拨筝的美人坐在玉房前。\n想尽了办法为博取周郎的青睐，你看她故意地时时拨错了琴弦。"}, {"title": "渡汉江", "author": "宋之问", "dynasty": "唐代", "poem": "岭外音书断，经冬复历春。\n近乡情更怯，不敢问来人。", "translation": "流放岭南与亲人断绝了音信，熬过了冬天又经历一个新春。\n越走近故乡心里就越是胆怯，不敢打听从家那边过来的人。"}, {"title": "八阵图", "author": "杜甫", "dynasty": "唐代", "poem": "功盖三分国，名成八阵图。\n江流石不转，遗恨失吞吴。", "translation": "三国鼎立你建立了盖世功绩，创八阵图你成就了永久声名。\n江水东流推不转你布阵石头，千古遗恨你灭吴失策功未就。"}, {"title": "宿建德江", "author": "孟浩然", "dynasty": "唐代", "poem": "移舟泊烟渚，日暮客愁新。\n野旷天低树，江清月近人。", "translation": "把小船停靠在烟雾迷蒙的小洲，日暮时分新愁又涌上客子心头。\n旷野无边无际远天比树还低沉，江水清清明月来和人相亲相近。"}, {"title": "春晓", "author": "孟浩然", "dynasty": "唐代", "poem": "春眠不觉晓，处处闻啼鸟。\n夜来风雨声，花落知多少。", "translation": "春夜酣睡天亮了也不知道，醒来只听到到处有鸟儿啼叫。\n想起昨夜里风声紧雨声潇潇，花儿不知道被打落了多少？"}, {"title": "春怨", "author": "金昌绪", "dynasty": "唐代", "poem": "打起黄莺儿，莫教枝上啼。\n啼时惊妾梦，不得到辽西。", "translation": "我敲打树枝，赶走树上的黄莺，不让它在树上乱叫。\n它清脆的叫声，惊醒了我的梦，害得我在梦中不能赶到辽西，与戍守边关的亲人相见。"}, {"title": "江雪", "author": "柳宗元", "dynasty": "唐代", "poem": "千山鸟飞绝，万径人踪灭。\n孤舟蓑笠翁，独钓寒江雪。", "translation": "所有的山，飞鸟全都断绝；所有的路，不见人影踪迹。\n江上孤舟，渔翁披蓑戴笠；独自垂钓，不怕冰雪侵袭。"}, {"title": "秋夜寄邱员外", "author": "韦应物", "dynasty": "唐代", "poem": "怀君属秋夜，散步咏凉天。\n空山松子落，幽人应未眠。", "translation": "怀念你竟在这深秋的夜晚，散步咏叹多么寒凉的霜天。\n想此刻空山中正掉落松子，幽居的友人一定还未安眠。"}, {"title": "终南望余雪", "author": "祖咏", "dynasty": "唐代", "poem": "终南阴岭秀，积雪浮云端。\n林表明霁色，城中增暮寒。", "translation": "遥望终南，北山秀丽，皑皑白雪，若浮云间。\n雪后初晴，林梢之间闪烁着夕阳余晖，晚时分，长安城内又添了几分积寒。"}, {"title": "宫词", "author": "张祜", "dynasty": "唐代", "poem": "故国三千里，深宫二十年。\n一声何满子，双泪落君前。", "translation": "故乡和亲人远在千里之外，我已被幽闭在这深宫里二十年了，听一声曲子《何满子》，忍不住掉下眼泪。"}, {"title": "寻隐者不遇", "author": "贾岛", "dynasty": "唐代", "poem": "松下问童子，言师采药去。\n只在此山中，云深不知处。", "translation": "苍松下，我询问隐者的童子他的师傅到哪里去了？\n他说，师傅已经采药去了。\n还指着高山说，就在这座山中，\n可是林深云密，我也不知道他到底在哪。"}, {"title": "送崔九", "author": "裴迪", "dynasty": "唐代", "poem": "归山深浅去，须尽丘壑美。\n莫学武陵人，暂游桃源里。", "translation": "你若要归山无论深浅都要去看看；\n山峦沟壑清净秀美要尽情地赏玩。\n千万别学陶渊明笔下那个武陵人，\n只在桃花源游了几天就匆匆出山。"}, {"title": "送灵澈上人", "author": "刘长卿", "dynasty": "唐代", "poem": "苍苍竹林寺，杳杳钟声晚。\n荷笠带斜阳，青山独归远。", "translation": "青苍的竹林寺，近晚时传来深远的钟声。\n背着斗笠披着斜阳，独回青山渐行渐远。"}, {"title": "听弹琴", "author": "刘长卿", "dynasty": "唐代", "poem": "泠泠七弦上，静听松风寒。\n古调虽自爱，今人多不弹。", "translation": "七弦琴奏出清凉的曲调悠扬起伏，细细倾听就像那滚滚的松涛声。\n我虽然很喜爱这首古时的曲调，但在今天人们大多已不去弹奏了。"}, {"title": "送上人", "author": "刘长卿", "dynasty": "唐代", "poem": "孤云将野鹤，岂向人间住。\n莫买沃洲山，时人已知处。", "translation": "孤云陪伴着野鹤，怎么能在人间居住。不要买下沃洲山，现在已经有人知道那儿了。\n你是行僧象孤云和野鹤，怎能在人世间栖居住宿？\n要归隐请别买沃洲名山，那里是世人早知的去处。"}, {"title": "玉台体", "author": "权德舆", "dynasty": "唐代", "poem": "昨夜裙带解，今朝蟢子飞。\n铅华不可弃，莫是藁砧归。", "translation": "昨晚我裙带忽然松弛解开，早晨又看见蟢子双双飞来。\n要赶紧描眉擦粉梳妆打扮，莫非是我的丈夫快要回来。"}, {"title": "芙蓉楼送辛渐", "author": "王昌龄", "dynasty": "唐代", "poem": "寒雨连江夜入吴，平明送客楚山孤。\n洛阳亲友如相问，一片冰心在玉壶。", "translation": "迷蒙的烟雨，连夜洒遍吴地江天；清晨送走你，孤对楚山离愁无限！\n朋友啊，洛阳亲友若是问起我来；就说我依然冰心玉壶，坚守信念！"}, {"title": "闺怨", "author": "王昌龄", "dynasty": "唐代", "poem": "闺中少妇不知愁，春日凝妆上翠楼。\n忽见陌头杨柳色，悔教夫婿觅封侯。", "translation": "闺中少妇未曾有过相思离别之愁，在明媚的春日，她精心妆饰，登上高楼。忽然看到路边的杨柳春色，惆怅之情涌上心头。她后悔当初不该让丈夫从军边塞，建功封侯。\n闺阁中的少妇，从来不知忧愁；\n春来细心打扮，独自登上翠楼。\n忽见陌头杨柳新绿，心里难受；\n呵，悔不该叫夫君去觅取封侯。"}, {"title": "春宫曲", "author": "王昌龄", "dynasty": "唐代", "poem": "昨夜风开露井桃，未央前殿月轮高。\n 平阳歌舞新承宠，帘外春寒赐锦袍。", "translation": "昨夜的春风吹开了露井边的桃花，未央宫前的明月高高地挂在天上。\n平阳公主家的歌女新受武帝宠幸，见帘外略有春寒皇上特把锦袍赐给她。"}, {"title": "九月九日忆山东兄弟", "author": "王维", "dynasty": "唐代", "poem": "独在异乡为异客，每逢佳节倍思亲。\n遥知兄弟登高处，遍插茱萸少一人。", "translation": "独自远离家乡难免总有一点凄凉，每到重阳佳节倍加思念远方的亲人。\n远远想到兄弟们身佩茱萸登上高处，也会因为少我一人而生遗憾之情。"}, {"title": "凉州词", "author": "王翰", "dynasty": "唐代", "poem": "葡萄美酒夜光杯，欲饮琵琶马上催。\n醉卧沙场君莫笑，古来征战几人回？", "translation": "酒筵上甘醇的葡萄美酒盛满在精美的夜光杯之中，歌伎们弹奏起急促欢快的琵琶声助兴催饮，想到即将跨马奔赴沙场杀敌报国，战士们个个豪情满怀。\n今日一定要一醉方休，即使醉倒在战场上又何妨？此次出征为国效力，本来就打算马革裹尸，没有准备活着回来。"}, {"title": "后宫词", "author": "白居易", "dynasty": "唐代", "poem": "泪湿罗巾梦不成，夜深前殿按歌声。\n 红颜未老恩先断，斜倚薰笼坐到明。", "translation": "泪水湿透了罗巾无法入睡好梦难成，深夜时分听到前殿传来按着节拍唱歌的声音。红颜尚未老去已经失去了君王的恩宠，斜靠着熏笼一直坐到天明。\n泪水湿透罗巾，好梦却难做成；\n深夜，前殿传来有节奏的歌声。\n红颜尚未衰减，恩宠却已断绝；\n她独倚着熏笼，一直坐到天明。"}, {"title": "宫中词", "author": "朱庆馀", "dynasty": "唐代", "poem": "寂寂花时闭院门，美人相并立琼轩。\n 含情欲说宫中事，鹦鹉前头不敢言。", "translation": "百花盛开，宫院却寂寂地紧闭大门；\n俏丽宫女，相依相并伫立廊下赏春。\n满怀幽情，都想谈谈宫中忧愁的事，\n鹦鹉面前，谁也不敢吐露自己苦闷。"}, {"title": "近试上张水部", "author": "朱庆馀", "dynasty": "唐代", "poem": "洞房昨夜停红烛，待晓堂前拜舅姑。\n 妆罢低声问夫婿，画眉深浅入时无。", "translation": "洞房里昨夜花烛彻夜通明，等待拂晓拜公婆讨个好评。\n打扮好了轻轻问丈夫一声：我的眉画得浓淡可合时兴？"}, {"title": "逢入京使", "author": "岑参", "dynasty": "唐代", "poem": "故园东望路漫漫，双袖龙钟泪不干。\n 马上相逢无纸笔，凭君传语报平安。", "translation": "东望家乡路程又远又长，热泪湿双袖还不断流淌。\n在马上与你相遇无纸笔，请告家人说我平安无恙。"}, {"title": "黄鹤楼送孟浩然之广陵", "author": "李白", "dynasty": "唐代", "poem": "故人西辞黄鹤楼，烟花三月下扬州。\n孤帆远影碧空尽，唯见长江天际流。", "translation": "老朋友向我频频挥手，告别了黄鹤楼，在这柳絮如烟、繁花似锦的阳春三月去扬州远游。\n友人的孤船帆影渐渐地远去，消失在碧空的尽头，只看见一线长江，向邈远的天际奔流。"}, {"title": "早发白帝城", "author": "李白", "dynasty": "唐代", "poem": "朝辞白帝彩云间，千里江陵一日还。\n两岸猿声啼不住，轻舟已过万重山。", "translation": "清晨，朝霞满天，我就要踏上归程。从江上往高处看，可以看见白帝城彩云缭绕，如在云间，景色绚丽！千里之遥的江陵，一天之间就已经到达。\n两岸猿猴的啼声不断，回荡不绝。猿猴的啼声还回荡在耳边时，轻快的小船已驶过连绵不绝的万重山峦。\n清晨，我告别高入云霄的白帝城江陵远在千里，船行只一日时间。\n两岸猿声，还在耳边不停地啼叫不知不觉，轻舟已穿过万重青山。"}, {"title": "夜上受降城闻笛", "author": "李益", "dynasty": "唐代", "poem": "回乐峰前沙似雪，受降城外月如霜。\n不知何处吹芦管，一夜征人尽望乡。", "translation": "回乐峰前的沙地白得像雪，受降城外的月色有如秋霜。\n不知何处吹起凄凉的芦管，一夜间征人个个眺望故乡。"}, {"title": "贾生", "author": "李商隐", "dynasty": "唐代", "poem": "宣室求贤访逐臣，贾生才调更无伦。\n可怜夜半虚前席，不问苍生问鬼神。", "translation": "汉文帝在宣室求问被贬谪的贤臣，贾谊的才华和格调更是无可比伦。\n谈至深夜汉文帝挪动双膝靠近他，可惜他不关心百姓只是关心鬼神。"}, {"title": "隋宫", "author": "李商隐", "dynasty": "唐代", "poem": "乘兴南游不戒严，九重谁省谏书函。\n 春风举国裁宫锦，半作障泥半作帆。", "translation": "隋炀帝为南游江都不顾安全，\n九重宫中有谁理会劝谏书函。\n春游中全国裁制的绫罗锦缎，\n一半作御马障泥一半作船帆。"}, {"title": "瑶池", "author": "李商隐", "dynasty": "唐代", "poem": "瑶池阿母绮窗开，黄竹歌声动地哀。\n 八骏日行三万里，穆王何事不重来。", "translation": "西王母在瑶池上把绮窗打开；\n只听得黄竹歌声音动地悲哀。\n八骏神马的车子日行三万里；\n周穆王为了何事违约不再来？"}, {"title": "嫦娥", "author": "李商隐", "dynasty": "唐代", "poem": "云母屏风烛影深，长河渐落晓星沉。\n嫦娥应悔偷灵药，碧海青天夜夜心。", "translation": "透过装饰着云母的屏风，烛影渐渐暗淡下去。银河也在静静地消失，晨星沉没在黎明的曙光里。\n月宫的嫦娥恐怕后悔偷了后羿的长生不老药，现在只有那青天碧海夜夜陪伴着她一颗孤独的心。\n云母屏风染上一层浓浓的烛影，银河逐渐斜落启明星也已下沉。\n嫦娥想必悔恨当初偷吃下灵药，如今独处碧海青天而夜夜寒心。"}, {"title": "夜雨寄北", "author": "李商隐", "dynasty": "唐代", "poem": "君问归期未有期，巴山夜雨涨秋池。\n 何当共剪西窗烛，却话巴山夜雨时。", "translation": "您问归期，归期实难说准，巴山连夜暴雨，涨满秋池。\n何时归去，共剪西窗烛花，当面诉说，巴山夜雨况味。"}, {"title": "寄令狐郎中", "author": "李商隐", "dynasty": "唐代", "poem": "嵩云秦树久离居，双鲤迢迢一纸书。\n 休问梁园旧宾客，茂陵秋雨病相如。", "translation": "你是嵩山云我是秦川树，长久离居；\n千里迢迢，你寄来一封慰问的书信。\n请别问我这个梁园旧客生活的甘苦；\n我就像茂陵秋雨中多病的司马相如。"}, {"title": "为有", "author": "李商隐", "dynasty": "唐代", "poem": "为有云屏无限娇，凤城寒尽怕春宵。\n 无端嫁得金龟婿，辜负香衾事早朝。", "translation": "云母屏风后面的美人格外娇，京城寒冬已过却怕短暂春宵。\n无端地嫁了个做高官的丈夫，不恋温暖香衾只想去上早朝。"}, {"title": "江南逢李龟年", "author": "杜甫", "dynasty": "唐代", "poem": "岐王宅里寻常见，崔九堂前几度闻。\n 正是江南好风景，落花时节又逢君。", "translation": "当年在岐王宅里，常常见到你的演出；在崔九堂前，也曾多次欣赏你的艺术。\n没有想到，在这风景一派大好的江南；正是落花时节，能巧遇你这位老相熟。"}, {"title": "赠别·其二", "author": "杜牧", "dynasty": "唐代", "poem": "多情却似总无情，唯觉樽前笑不成。\n蜡烛有心还惜别，替人垂泪到天明。", "translation": "聚首如胶似漆作别却象无情；\n只觉得酒筵上要笑笑不出声。\n案头蜡烛有心它还依依惜别；\n你看它替我们流泪流到天明。"}, {"title": "金谷园", "author": "杜牧", "dynasty": "唐代", "poem": "繁华事散逐香尘，流水无情草自春。\n日暮东风怨啼鸟，落花犹似坠楼人。", "translation": "繁华往事，已跟香尘一样飘荡无存；流水无情，野草却年年以碧绿迎春。啼鸟悲鸣，傍晚随着东风声声传来；落花纷纷，恰似那为石崇\n坠楼的绿珠美人。"}, {"title": "寄扬州韩绰判官", "author": "杜牧", "dynasty": "唐代", "poem": "青山隐隐水迢迢，秋尽江南草未凋。\n二十四桥明月夜，玉人何处教吹箫？", "translation": "青山隐约绿水悠悠长流，江南深秋草木还未凋零。\n明亮月光映照二十四桥，你是否还在听美人吹箫？"}, {"title": "遣怀", "author": "杜牧", "dynasty": "唐代", "poem": "落魄江南载酒行，楚腰纤细掌中轻。\n十年一觉扬州梦，赢得青楼薄幸名。", "translation": "失意潦倒，携酒漂泊江湖，沉湎于楚灵王喜好的细腰女子和赵飞燕的轻盈舞姿。扬州十年的纵情声色，好像一场梦，醒悟回头，却在青楼女子这中落得一个薄情的名声。"}, {"title": "将赴吴兴登乐游原一绝", "author": "杜牧", "dynasty": "唐代", "poem": "清时有味是无能，闲爱孤云静爱僧。\n 欲把一麾江海去，乐游原上望昭陵。", "translation": "太平时闲游有趣却是无能，闲爱天上孤云安静爱山僧。\n我愿手持旌麾去吴兴上任，乐游原上再望望风雨昭陵。"}, {"title": "赤壁", "author": "杜牧", "dynasty": "唐代", "poem": "折戟沉沙铁未销，自将磨洗认前朝。\n东风不与周郎便，铜雀春深锁二乔。", "translation": "一支折断了的铁戟（古代兵器）沉没在水底的沙中还没有销蚀掉，经过自己又磨又洗发现这是当年赤壁之战的遗留之物。\n假如东风不给周瑜以方便，结局恐怕是\n曹操\n取胜，二乔被关进铜雀台了。"}, {"title": "泊秦淮", "author": "杜牧", "dynasty": "唐代", "poem": "烟笼寒水月笼沙，夜泊秦淮近酒家。\n 商女不知亡国恨，隔江犹唱后庭花。", "translation": "迷离月色和轻烟笼罩寒水和白沙，夜晚船泊在秦淮靠近岸上的酒家。\n卖唱的歌女不懂什么叫亡国之恨，隔着江水还高唱着《玉树后庭花》。"}, {"title": "征人怨", "author": "柳中庸", "dynasty": "唐代", "poem": "岁岁金河复玉关，朝朝马策与刀环。\n 三春白雪归青冢，万里黄河绕黑山。", "translation": "年年岁岁戍守金河保卫玉关，日日夜夜挥舞马鞭手握刀环。\n时届暮春白雪飘飞归来塞外，万里奔波渡过黄河绕过黑山。"}, {"title": "金陵图", "author": "韦庄", "dynasty": "唐代", "poem": "谁谓伤心画不成，画人心逐世人情。\n 君看六幅南朝事，老木寒云满故城。", "translation": "谁说画不出六朝古都的伤心事，只不过是那些画家为了迎合当权者的心态而不画伤心图而已。\n你看这六幅描摹南朝往事的画中，枯老的树木和寒凉的云朵充满了整个金陵城。"}, {"title": "滁州西涧", "author": "韦应物", "dynasty": "唐代", "poem": "独怜幽草涧边生，上有黄鹂深树鸣。\n 春潮带雨晚来急，野渡无人舟自横。", "translation": "最是喜爱涧边生长的幽幽野草，还有那树丛深处婉转啼唱的黄鹂。\n春潮不断上涨，还夹带着密密细雨。荒野渡口无人，只有一只小船悠闲地横在水面。"}, {"title": "桃花溪", "author": "张旭", "dynasty": "唐代", "poem": "隐隐飞桥隔野烟，石矶西畔问渔船。\n 桃花尽日随流水，洞在清溪何处边。", "translation": "一座高桥隔着云烟出现，在岩石的西畔询问渔船。\n桃花整天随着流水流淌，桃源洞口在清溪的哪边？"}, {"title": "题金陵渡", "author": "张祜", "dynasty": "唐代", "poem": "金陵津渡小山楼，一宿行人自可愁。\n 潮落夜江斜月里，两三星火是瓜州。", "translation": "夜宿金陵渡口的小山楼，辗转难眠心中满怀旅愁。\n斜月朦胧江潮正在下落，对岸星火闪闪便是瓜洲。"}, {"title": "赠内人", "author": "张祜", "dynasty": "唐代", "poem": "禁门宫树月痕过，媚眼惟看宿鹭窠。\n斜拔玉钗灯影畔，剔开红焰救飞蛾。", "translation": "月光由宫门移到宫树梢，媚眼只看那宿鹭的窝巢。\n在灯影旁拔下头上玉钗，挑开灯焰救出扑火飞蛾。"}, {"title": "集灵台·其一", "author": "张祜", "dynasty": "唐代", "poem": "日光斜照集灵台，红树花迎晓露开。\n 昨夜上皇新授箓，太真含笑入帘来。", "translation": ""}, {"title": "集灵台·其二", "author": "张祜", "dynasty": "唐代", "poem": "虢国夫人承主恩，平明骑马入宫门。\n却嫌脂粉污颜色，淡扫峨眉朝至尊。", "translation": ""}, {"title": "枫桥夜泊", "author": "张继", "dynasty": "唐代", "poem": "月落乌啼霜满天，江枫渔火对愁眠。\n姑苏城外寒山寺，夜半钟声到客船。", "translation": "月亮已落下乌鸦啼叫寒气满天， 对着江边枫树和渔火忧愁而眠。\n姑苏城外那寂寞清静寒山古寺， 半夜里敲钟的声音传到了客船。"}, {"title": "陇西行", "author": "陈陶", "dynasty": "唐代", "poem": "誓扫匈奴不顾身，五千貂锦丧胡尘。\n可怜无定河边骨，犹是春闺梦里人！", "translation": "唐军将士誓死横扫匈奴奋不顾身，\n五千身穿锦袍的精兵战死在胡尘。\n真可\n怜呵那无定河边成堆的白骨，\n还是少妇们梦中相依相伴的丈夫。"}, {"title": "杂诗", "author": "", "dynasty": "唐代", "poem": "近寒食雨草萋萋，著麦苗风柳映堤。\n等是有家归未得，杜鹃休向耳边啼。", "translation": ""}, {"title": "回乡偶书·其一", "author": "贺知章", "dynasty": "唐代", "poem": "少小离家老大回，乡音无改鬓毛衰。\n儿童相见不相识，笑问客从何处来。", "translation": "我在年少时离开家乡，到了迟暮之年才回来。我的乡音虽未改变，但鬓角的毛发却已经疏落。儿童们看见我，没有一个认识的。他们笑着询问：这客人是从哪里来的呀？"}, {"title": "瑶瑟怨", "author": "温庭筠", "dynasty": "唐代", "poem": "冰簟银床梦不成，碧天如水夜云轻。\n 雁声远过潇湘去，十二楼中月自明。", "translation": "秋夜床席冰冷梦也难以做成，天空碧蓝如水夜云像沙样轻。\n雁声凄厉远远地飞过潇湘去，十二楼中的明月空自放光明。"}, {"title": "月夜", "author": "刘方平", "dynasty": "唐代", "poem": "更深月色半人家，北斗阑干南斗斜。\n 今夜偏知春气暖，虫声新透绿窗纱。", "translation": "夜静更深，月光只照亮了人家房屋的一半，另一半隐藏在黑夜里。北斗星倾斜了，南斗星也倾斜了。\n今夜才知春天的来临，因为你听那被树叶映绿的窗纱外，唧唧的虫鸣，头一遭儿传到了屋子里来了。"}, {"title": "春怨", "author": "刘方平", "dynasty": "唐代", "poem": "纱窗日落渐黄昏，金屋无人见泪痕。\n 寂寞空庭春欲晚，梨花满地不开门。", "translation": "纱窗外的阳光淡去，黄昏渐渐降临；\n锁闭华屋，无人看见我悲哀的泪痕。\n庭院空旷寂寞，春天景色行将逝尽；\n梨花飘落满地，无情无绪把门关紧。"}, {"title": "乌衣巷", "author": "刘禹锡", "dynasty": "唐代", "poem": "朱雀桥边野草花，乌衣巷口夕阳斜。\n 旧时王谢堂前燕，飞入寻常百姓家。", "translation": "朱雀桥边一些野草开花，乌衣巷口唯有夕阳斜挂。当年王导、谢安檐下的燕子，如今已飞进寻常百姓家中。"}, {"title": "春词", "author": "刘禹锡", "dynasty": "唐代", "poem": "新妆宜面下朱楼，深锁春光一院愁。\n 行到中庭数花朵，蜻蜓飞上玉搔头。", "translation": "浓妆艳抹打扮一新下红楼，深深庭院春光虽好只添愁。\n走到庭中查数新开的花朵，蜻蜓有情飞到了玉簪上头。"}, {"title": "寒食", "author": "韩翃", "dynasty": "唐代", "poem": "春城无处不飞花，寒食东风御柳斜。\n 日暮汉宫传蜡烛，轻烟散入五侯家。", "translation": "暮春时节，长安城处处柳絮飞舞、落红无数，寒食节东风吹拂着皇家花园的柳枝。\n夜色降临，宫里忙着传蜡烛，袅袅炊烟散入王侯贵戚的家里。"}, {"title": "已凉", "author": "韩偓", "dynasty": "唐代", "poem": "碧阑干外绣帘垂，猩血屏风画折枝。\n 八尺龙须方锦褥，已凉天气未寒时。", "translation": "翠绿色的栏杆外绣帘儿低垂，猩红的屏风上画着草木花卉。\n龙须草织成的席子铺上锦褥，天气已凉却还未到寒冷时候。"}];
 
-    function renderHourlyPoem() {
-      // Advance by 1 poem every hour (3,600,000 ms)
-      const currentHour = Math.floor(Date.now() / 3600000);
-      const poemItem = poems[currentHour % poems.length];
+    function fitToBox() {
+      const wrap = document.getElementById("wrap");
+      const titleEl = document.getElementById("title");
+      const metaEl = document.getElementById("meta");
+      const poemEl = document.getElementById("poem");
+      const transEl = document.getElementById("translation");
 
-      document.getElementById("title").textContent = poemItem.title;
-      document.getElementById("meta").textContent = poemItem.author ? `〔${poemItem.dynasty}〕${poemItem.author}` : `〔${poemItem.dynasty}〕`;
-      document.getElementById("poem").textContent = poemItem.poem;
-      document.getElementById("translation").textContent = poemItem.translation || "";
+      // Reset to dense baseline sizes
+      titleEl.style.fontSize = "24px";
+      metaEl.style.fontSize = "16px";
+      poemEl.style.fontSize = "21px";
+      poemEl.style.lineHeight = "1.32";
+      transEl.style.fontSize = "14.5px";
+      transEl.style.lineHeight = "1.26";
+
+      let tSize = 24;
+      let pSize = 21;
+      let trSize = 14.5;
+      let trLine = 1.26;
+      let guard = 0;
+
+      // Shrink incrementally only if content overflows the 800x480 frame
+      while (wrap.scrollHeight > 480 && guard < 40) {
+        if (trSize > 11.5) {
+          trSize = +(trSize - 0.5).toFixed(1);
+          transEl.style.fontSize = trSize + "px";
+        } else if (trLine > 1.12) {
+          trLine = +(trLine - 0.03).toFixed(2);
+          transEl.style.lineHeight = trLine;
+        } else if (pSize > 16.5) {
+          pSize = +(pSize - 0.5).toFixed(1);
+          poemEl.style.fontSize = pSize + "px";
+        } else if (tSize > 19) {
+          tSize = +(tSize - 1).toFixed(0);
+          titleEl.style.fontSize = tSize + "px";
+        } else {
+          break;
+        }
+        guard++;
+      }
+    }
+
+    function renderHourlyPoem() {
+      const currentHour = Math.floor(Date.now() / 3600000);
+      const item = poems[currentHour % poems.length];
+
+      document.getElementById("title").textContent = item.title;
+      document.getElementById("meta").textContent = item.author
+        ? `[${item.dynasty}] ${item.author}`
+        : `[${item.dynasty}]`;
+      document.getElementById("poem").textContent = item.poem;
+      document.getElementById("translation").textContent = item.translation || "";
+
+      fitToBox();
     }
 
     renderHourlyPoem();
 
-    // Also auto-refresh inside an open browser tab right after the top of each hour
     const msUntilNextHour = 3600000 - (Date.now() % 3600000) + 500;
     setTimeout(() => {
       renderHourlyPoem();
