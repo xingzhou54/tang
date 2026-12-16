@@ -1,101 +1,142 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <title>Uniform Big Font Hourly Tang Poem - 4:3 Layout</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>唐诗每刻一首 · 每15分钟轮换</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      width: 640px;
-      height: 480px;
-      overflow: hidden;
-      background: #ffffff;
-      color: #000000;
-      font-family: "PingFang SC", "Noto Serif SC", "Microsoft YaHei", "SimSun", serif;
+    :root {
+      --bg: #f6f3ec;
+      --card-bg: #fffdf9;
+      --ink: #231f1a;
+      --muted: #6e655b;
+      --line: rgba(35, 31, 26, 0.14);
+      --accent: #8f2d22;
     }
-    #wrap {
-      width: 640px;
-      height: 480px;
-      padding: 12px 16px;
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 680px;
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 36px 32px;
+      box-shadow: 0 12px 32px rgba(35, 31, 26, 0.06);
+    }
+
+    .topbar {
       display: flex;
-      flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
-      text-align: left;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 20px;
     }
-    #main {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      flex-shrink: 0;
+
+    .main {
+      font-size: 30px;
+      line-height: 1.55;
+      text-align: center;
     }
-    #header {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      border-bottom: 1.5px solid #000000;
-      padding-bottom: 4px;
-      margin-bottom: 8px;
-    }
-    #title {
-      font-size: 24px;
+
+    .title {
+      font-size: 30px;
       font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: 0.5px;
+      margin: 0 0 8px 0;
+      color: var(--ink);
     }
-    #meta {
-      font-size: 22px;
-      font-weight: 600;
-      color: #000000;
-      line-height: 1.2;
-      white-space: nowrap;
-      margin-left: 8px;
+
+    .meta {
+      font-size: 30px;
+      color: var(--muted);
+      margin: 0 0 20px 0;
     }
-    #poem {
+
+    .divider {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 0 auto 24px auto;
       width: 100%;
-      font-size: 26px;
-      font-weight: 700;
-      line-height: 1.35;
-      letter-spacing: 0.5px;
+    }
+
+    .poem {
+      font-family: "Ma Shan Zheng", cursive, serif;
+      font-size: 30px;
+      line-height: 1.65;
       white-space: pre-line;
+      margin: 0;
+      color: var(--ink);
     }
-    #detail {
-      width: 100%;
-      flex: 1;
-      overflow: hidden;
-      border-top: 1px dashed #666666;
-      padding-top: 8px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
+
+    .detail {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px dashed var(--line);
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--muted);
     }
-    #translation {
-      width: 100%;
-      font-size: 20px;
-      font-weight: 400;
-      line-height: 1.28;
-      letter-spacing: 0.2px;
-      color: #000000;
-      word-break: break-word;
+
+    .detail-label {
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    button {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      color: var(--ink);
+      border-color: var(--ink);
     }
   </style>
 </head>
 <body>
-  <div id="wrap">
-    <section id="main">
-      <div id="header">
-        <div id="title"></div>
-        <div id="meta"></div>
-      </div>
-      <div id="poem"></div>
+  <main class="card">
+    <div class="topbar">
+      <span id="slot-info"></span>
+      <button id="next-btn" type="button" title="预览下一首">下一首</button>
+    </div>
+
+    <section class="main" aria-label="诗歌正文">
+      <h1 id="poem-title" class="title"></h1>
+      <p id="poem-meta" class="meta"></p>
+      <hr class="divider" />
+      <p id="poem-text" class="poem"></p>
     </section>
 
-    <section id="detail">
-      <div id="translation"></div>
+    <section id="detail-section" class="detail" aria-label="译文">
+      <div class="detail-label">译文</div>
+      <div id="poem-translation"></div>
     </section>
-  </div>
+  </main>
 
   <script>
     const poems = [
@@ -175,91 +216,82 @@
       {"title":"已凉","author":"韩偓","dynasty":"唐代","poem":"碧阑干外绣帘垂，猩血屏风画折枝。\n 八尺龙须方锦褥，已凉天气未寒时。","translation":"翠绿色的栏杆外绣帘儿低垂，猩红的屏风上画着草木花卉。 龙须草织成的席子铺上锦褥，天气已凉却还未到寒冷时候。"}
     ];
 
-    function applySectionFilter() {
-      const params = new URLSearchParams(window.location.search);
-      const section = params.get("section") || window.location.hash.replace(/^#/, "");
-      const mainEl = document.getElementById("main");
-      const detailEl = document.getElementById("detail");
+    const INTERVAL_MINUTES = 15;
+    let previewOffset = 0;
+    let timerId = null;
 
-      const showOnlyMain = section === "main";
-      const showOnlyDetail = section === "detail";
+    function getQuarterHourIndex(date = new Date()) {
+      const minutesSinceMidnight = date.getHours() * 60 + date.getMinutes();
+      return Math.floor(minutesSinceMidnight / INTERVAL_MINUTES);
+    }
 
-      mainEl.style.display = showOnlyDetail ? "none" : "";
-      detailEl.style.display = showOnlyMain ? "none" : "";
+    function formatPoemLines(rawPoem) {
+      return rawPoem
+        .split("\n")
+        .map((line) => line.replace(/，/g, "，\n"))
+        .join("\n");
+    }
 
-      if (showOnlyMain) {
-        detailEl.style.borderTop = "none";
-        detailEl.style.paddingTop = "0";
+    function formatSlotLabel(date, quarterIndex) {
+      const startMinutes = quarterIndex * INTERVAL_MINUTES;
+      const startH = String(Math.floor(startMinutes / 60)).padStart(2, "0");
+      const startM = String(startMinutes % 60).padStart(2, "0");
+      const endMinutes = (startMinutes + INTERVAL_MINUTES) % (24 * 60);
+      const endH = String(Math.floor(endMinutes / 60)).padStart(2, "0");
+      const endM = String(endMinutes % 60).padStart(2, "0");
+      return `${startH}:${startM} – ${endH}:${endM}（第 ${quarterIndex + 1}/96 刻）`;
+    }
+
+    function render() {
+      const now = new Date();
+      const baseIndex = getQuarterHourIndex(now);
+      const activeIndex = (baseIndex + previewOffset) % poems.length;
+      const normalizedIndex = (activeIndex + poems.length) % poems.length;
+      const item = poems[normalizedIndex];
+
+      document.getElementById("slot-info").textContent =
+        formatSlotLabel(now, baseIndex) +
+        (previewOffset !== 0 ? ` · 预览 +${previewOffset * 15}分` : "");
+
+      document.getElementById("poem-title").textContent = item.title;
+      document.getElementById("poem-meta").textContent =
+        `${item.dynasty}${item.author ? ` · ${item.author}` : ""}`.trim();
+      document.getElementById("poem-text").textContent = formatPoemLines(item.poem);
+
+      const detailSection = document.getElementById("detail-section");
+      const translationEl = document.getElementById("poem-translation");
+      if (item.translation && item.translation.trim()) {
+        detailSection.style.display = "";
+        translationEl.textContent = item.translation;
       } else {
-        detailEl.style.borderTop = "";
-        detailEl.style.paddingTop = "";
+        detailSection.style.display = "none";
+        translationEl.textContent = "";
       }
     }
 
-    function fitFonts() {
-      const wrap = document.getElementById("wrap");
-      const titleEl = document.getElementById("title");
-      const metaEl = document.getElementById("meta");
-      const poemEl = document.getElementById("poem");
-      const detailEl = document.getElementById("detail");
-      const transEl = document.getElementById("translation");
+    function scheduleNextQuarterHour() {
+      if (timerId) clearTimeout(timerId);
+      const now = new Date();
+      const msInQuarter = INTERVAL_MINUTES * 60 * 1000;
+      const elapsedInQuarter =
+        ((now.getMinutes() % INTERVAL_MINUTES) * 60 + now.getSeconds()) * 1000 +
+        now.getMilliseconds();
+      const msUntilNext = msInQuarter - elapsedInQuarter;
 
-      let mainSize = 48;
-      titleEl.style.fontSize = mainSize + "px";
-      metaEl.style.fontSize = (mainSize - 2) + "px";
-      poemEl.style.fontSize = (mainSize + 2) + "px";
-
-      let detailSize = 40;
-      let detailLh = 1.28;
-      transEl.style.fontSize = detailSize + "px";
-      transEl.style.lineHeight = detailLh;
-
-      let guard = 0;
-      while ((wrap.scrollHeight > 480 || detailEl.scrollHeight > detailEl.clientHeight) && guard < 40) {
-        if (detailSize > 14) {
-          detailSize = +(detailSize - 0.5).toFixed(1);
-          transEl.style.fontSize = detailSize + "px";
-        } else if (detailLh > 1.12) {
-          detailLh = +(detailLh - 0.02).toFixed(2);
-          transEl.style.lineHeight = detailLh;
-        } else if (mainSize > 18) {
-          mainSize = +(mainSize - 0.5).toFixed(1);
-          titleEl.style.fontSize = mainSize + "px";
-          metaEl.style.fontSize = (mainSize - 2) + "px";
-          poemEl.style.fontSize = (mainSize + 2) + "px";
-        } else {
-          break;
-        }
-        guard++;
-      }
+      timerId = setTimeout(() => {
+        previewOffset = 0;
+        render();
+        scheduleNextQuarterHour();
+      }, msUntilNext);
     }
 
-    function renderHourlyPoem() {
-      if (!Array.isArray(poems) || poems.length === 0) return;
+    document.getElementById("next-btn").addEventListener("click", () => {
+      previewOffset += 1;
+      render();
+    });
 
-      const currentHour = Math.floor(Date.now() / 3600000);
-      const item = poems[currentHour % poems.length];
-
-      document.getElementById("title").textContent = item.title || "";
-      document.getElementById("meta").textContent = item.author
-        ? `[${item.dynasty}] ${item.author}`
-        : `[${item.dynasty}]`;
-      document.getElementById("poem").textContent = item.poem || "";
-      document.getElementById("translation").textContent = item.translation || "";
-
-      applySectionFilter();
-      fitFonts();
-    }
-
-    window.addEventListener("hashchange", renderHourlyPoem);
-
-    renderHourlyPoem();
-
-    const msUntilNextHour = 3600000 - (Date.now() % 3600000) + 500;
-    setTimeout(() => {
-      renderHourlyPoem();
-      setInterval(renderHourlyPoem, 3600000);
-    }, msUntilNextHour);
+    render();
+    scheduleNextQuarterHour();
   </script>
 </body>
 </html>
