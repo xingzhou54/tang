@@ -144,7 +144,7 @@
       if (hasTranslation) {
         translationEl.textContent = item.translation;
       } else {
-        translationEl.textContent = "";
+        translationEl.textContent = sectionParam === "detail" ? "暂无译文" : "";
       }
 
       if (sectionParam === "main") {
@@ -152,7 +152,7 @@
         detailSection.style.display = "none";
       } else if (sectionParam === "detail") {
         mainSection.style.display = "none";
-        detailSection.style.display = hasTranslation ? "" : "none";
+        detailSection.style.display = "";
       } else {
         mainSection.style.display = "";
         detailSection.style.display = hasTranslation ? "" : "none";
