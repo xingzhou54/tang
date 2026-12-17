@@ -46,7 +46,7 @@
       color: #000000;
       font-family: "Ma Shan Zheng", cursive, serif;
       font-size: 72px;
-      line-height: 1.05;
+      line-height: 1.02;
       text-align: center;
     }
 
@@ -54,16 +54,19 @@
       font-family: "Ma Shan Zheng", cursive, serif;
       font-size: 72px;
       font-weight: 700;
-      margin: 0 0 2px 0;
+      line-height: 1.02;
+      margin: 0;
       color: #000000;
+      text-align: center;
     }
 
     .meta {
       font-family: "Ma Shan Zheng", cursive, serif;
       font-size: 72px;
-      line-height: 0.9;
+      line-height: 1.02;
       color: #000000;
       margin: 0;
+      text-align: center;
     }
 
     .divider {
@@ -75,10 +78,11 @@
     .poem {
       font-family: "Ma Shan Zheng", cursive, serif;
       font-size: 72px;
-      line-height: 0.9;
+      line-height: 1.02;
       white-space: pre-line;
-      margin: -0.14em 0 0 0;
+      margin: 0;
       color: #000000;
+      text-align: center;
     }
 
     .poem-last-row {
@@ -145,16 +149,14 @@
       <h1 id="poem-title" class="title"></h1>
       <p id="poem-meta" class="meta"></p>
       <hr class="divider" />
-      <div class="poem">
-        <span id="poem-body"></span><span class="poem-last-row"><span id="poem-last-line" class="poem-last-line"></span><input
+      <div class="poem"><span id="poem-body"></span><span class="poem-last-row"><span id="poem-last-line" class="poem-last-line"></span><input
           id="poem-index-input"
           class="poem-index-input"
           type="number"
           min="0"
           step="1"
           aria-label="诗歌索引"
-        /></span>
-      </div>
+        /></span></div>
     </section>
     <section id="detail" aria-label="译文">
       <div class="detail-label">译文</div>
